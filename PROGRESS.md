@@ -100,3 +100,8 @@ Plan: phases P0–P8 (see CLAUDE.md for the workflow). Update this file at the e
 
 ## Final state (2026-10-28)
 All phases P0–P8 merged; 88 tests. Commands: ping, settings-check, snapshot-schema, migrate-schema, add-url, score, scan-creators, weekly-plan, generate-card(s), settings-set, news-radar, reschedule, notify-test. Slash commands /add-url, /score, /plan-week, /cards, /news, /reschedule wrap the CLI.
+
+## Setup test (2026-10-29) · v0.10.1
+- Fresh clone in `~/engine-setup-test`, following `docs/setup-guide.pdf`: `scripts/setup.sh` OK (9 min, 88 tests); `ping --claude` OK (14 Notion objects + Claude); dry-run of all 8 commands clean; scan of Jack Roberts (5 videos, 3 rich); TikTok link → idea (correctly rejected, off-brand); YouTube link → Needs Input (bot check, as before); `scheduling/run.sh` works with a bare environment and its lock skips overlapping runs.
+- Not tested: installing the timers (left for the production machine), apt-get step (needs sudo; packages already present).
+- Fix: `setup.sh` false "claude CLI not found" (squash of `fix/setup-claude-check`).

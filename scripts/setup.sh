@@ -36,7 +36,8 @@ echo "5/5 Checks"
 .venv/bin/whisper --help >/dev/null && echo "whisper OK"
 ffmpeg -version | head -1
 .venv/bin/python -m pytest -q 2>&1 | tail -1
-if command -v claude >/dev/null || [ -n "${CLAUDE_BIN:-}" ]; then echo "claude CLI OK"; else
+if CLAUDE_FOUND=$(.venv/bin/python -c "from services.claude import find_binary; print(find_binary())" 2>/dev/null); then
+  echo "claude CLI OK ($CLAUDE_FOUND)"; else
   echo "claude CLI not found: install Claude Code (https://claude.com/claude-code); on a server run 'claude setup-token'"
   echo "  and put the token in .env as CLAUDE_CODE_OAUTH_TOKEN"; fi
 

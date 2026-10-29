@@ -4,6 +4,14 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), ver
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-10-29 (setup fix)
+
+### Added
+- `docs/setup-guide.pdf`: 3-page setup guide.
+
+### Fixed
+- `scripts/setup.sh` finds Claude Code the same way the engine does (it wrongly said "claude CLI not found" when using the VS Code extension's binary).
+
 ## [0.10.0] - 2026-10-28 (P8 scheduling, notifications, hardening)
 
 ### Added
