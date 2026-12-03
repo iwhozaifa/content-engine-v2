@@ -1,5 +1,7 @@
 # Content Engine v2: phases 0 and 1
 
+> **Now on Obsidian (v0.11):** the vault replaces Notion. Set it up with [operations.md §0](operations.md); the Notion phase 0 below is history.
+
 This folder replaces your v1 `4-claude-code` folder. It adds manual URL discovery, the new idea lifecycle, full draft scripts with alternate lines, an originality check, and versioned revisions. Your Notion data isn't touched until you run the migration and say "go".
 
 | Item | What it is |

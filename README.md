@@ -1,14 +1,14 @@
 # Content Engine
 
-Notion is the UI and the approval surface. Claude does the work. This repo holds the engine: the URL fetcher, the engine CLI, versioned prompts and the schedules.
+An Obsidian vault (its own private GitHub repo, synced both ways) is the UI and the approval surface. Claude does the work. Notion still works as a backend (`[storage] backend = "notion"`); setting up the vault: [docs/operations.md §0](docs/operations.md). This repo holds the engine: the URL fetcher, the engine CLI, versioned prompts and the schedules.
 
 - **New here / first install:** see [docs/getting-started.md](docs/getting-started.md) (install, Notion phase 0, the phase 1 done test).
 - **Rules every run follows:** [CLAUDE.md](CLAUDE.md).
 - **Where the build is:** [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).
 
-## Your week in Notion
+## Your week in the vault
 
-| When | The engine (scheduled) | You (in Notion) |
+| When | The engine (scheduled) | You (in Obsidian) |
 |---|---|---|
 | Any time | | Paste a must-do link: `/add-url must-do <url>`, or add a Raw Content row (Status New, Priority Must-Do) |
 | Daily 08:00 | News radar → **News Candidates** (Pending) | Set Approval = Approved on the ones worth covering |
@@ -26,9 +26,10 @@ Running it on a server, schedules and notifications: [docs/operations.md](docs/o
 |---|---|
 | `cli.py` | The engine CLI (single entry point) |
 | `commands/` | One module per CLI command |
-| `services/` | Notion, Claude, settings, ChangeSet, Run Log, retries |
+| `services/` | Vault (Obsidian), Notion, Claude, settings, ChangeSet, Run Log, retries |
 | `prompts/` | Versioned prompts (`<name>.v<N>.md` + `.schema.json`) |
-| `config/` | `settings.toml` defaults, `notion_ids.toml` |
+| `config/` | `settings.toml` defaults, `vault.toml`, `notion_ids.toml` |
+| `vault-template/` | Starter Obsidian vault (folders, Engine Settings, Brand pages, Home) |
 | `schema/` | Notion schema target, snapshots, rollback notes |
 | `tools/` | Standalone helpers: `fetch.py` (link fetcher), `engine.py` (dedupe key, similarity) |
 | `scripts/` | `setup.sh`, git hooks, secret scan |
@@ -41,17 +42,17 @@ Running it on a server, schedules and notifications: [docs/operations.md](docs/o
 ## Setup for the engine CLI
 
 ```bash
-cp .env.example .env                       # then add NOTION_TOKEN (see comments in the file)
+cp .env.example .env                       # see comments in the file (NOTION_TOKEN only for export-notion)
 .venv/bin/pip install -r requirements.txt
 git config core.hooksPath scripts/hooks    # secret scan + tests before each commit
 .venv/bin/python -m pytest                 # should end with "passed"
-.venv/bin/python cli.py ping               # Notion access + stored IDs
+.venv/bin/python cli.py ping               # vault folders, pages and git remote
 .venv/bin/python cli.py settings-check     # merged settings and where each came from
 ```
 
 ## How it runs
 
-| Step | Command | Writes to Notion |
+| Step | Command | Writes to the vault |
 |---|---|---|
 | Check | `cli.py ping [--claude]` | never |
 | Settings | `cli.py settings-check` | never |

@@ -2,7 +2,7 @@
 description: Make the next version of any script marked Needs revision
 ---
 
-Read Engine Settings (Notion page), the Brand Voice & Style Guide (Notion page) and docs/brand/Content_DNA.md first. Use the Notion MCP tools to read and write the databases, using the exact property names that exist there.
+Read `Engine/Engine Settings.md`, `Engine/Brand Voice & Style Guide.md` and `Engine/Brand Profile.md` in the Obsidian vault (`$ENGINE_VAULT`, default `../content-vault`) first. Each database is a folder of notes there (one note per row, properties in the YAML frontmatter); read and edit those notes, using the exact property names already in use. Never change `engine_id`, write relations as `[[Folder/Note]]` links, and commit + push the vault when you're done.
 
 Input: $ARGUMENTS = script names, or empty for every Scripts row with Status = Needs revision.
 

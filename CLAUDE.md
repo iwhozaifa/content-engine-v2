@@ -1,15 +1,15 @@
-# Content Engine v2 (Claude Code + Notion)
+# Content Engine v2 (Claude Code + Obsidian)
 
-This folder runs creator's content engine. Notion is the database and UI; Claude Code (and Claude Cowork for browsing) does the work.
+This folder runs creator's content engine. An Obsidian vault (Markdown notes, its own private GitHub repo at `$ENGINE_VAULT`, default `../content-vault`) is the database and UI; Claude Code (and Claude Cowork for browsing) does the work. Notion is still supported as a backend (`[storage] backend = "notion"`) but is no longer the default.
 
 Read these before every task:
-- **Engine Settings** (Notion page): thresholds, lengths, platforms, what's switched on.
-- **Brand Voice & Style Guide** (Notion page): how scripts sound. Rules in its "Rules learned" section are mandatory.
-- **docs/brand/Content_DNA.md**: niche, audience, pillars and weights, content jobs, growth phase, guardrails. If the Notion copy has a newer version number, use that and tell me to update this file.
+- **Engine Settings** (vault note `Engine/Engine Settings.md`): thresholds, lengths, platforms, what's switched on.
+- **Brand Voice & Style Guide** (vault note `Engine/Brand Voice & Style Guide.md`): how scripts sound. Rules in its "Rules learned" section are mandatory.
+- **docs/brand/Content_DNA.md**: niche, audience, pillars and weights, content jobs, growth phase, guardrails. If the vault copy (`Engine/Brand Profile.md`) has a newer version number, use that and tell me to update this file.
 
-Databases: Content Creators, Raw Content, Idea Bank, Scripts, Content Plan, Hook Library, CTA Bank. Check property names with the Notion tools before writing.
+Databases: Content Creators, Raw Content, Idea Bank, Scripts, Content Plan, Hook Library, CTA Bank (+ Run Log, News Candidates, Weekly Plans). Each is a vault folder, one note per row, properties in YAML frontmatter, relations as `[[Folder/Note]]` links. Check property names in existing notes before writing; never change `engine_id`.
 
-Helpers (free, local): `.venv/bin/python cli.py <command>` (the engine CLI, see below), `.venv/bin/python tools/fetch.py <url> ...` (YouTube, Instagram, TikTok: metadata + transcript as JSON), `python3 tools/engine.py canon <url>` (dedupe key) and `python3 tools/engine.py similarity --script a.txt --source b.txt` (originality check). Never use paid APIs or services (LLM steps run through `claude -p` on the Claude subscription; free API keys such as Notion and YouTube Data are fine). Downloaded metadata and transcripts go in `raw/` (gitignored); scratch script files go in `tmp/`.
+Helpers (free, local): `.venv/bin/python cli.py <command>` (the engine CLI, see below), `.venv/bin/python tools/fetch.py <url> ...` (YouTube, Instagram, TikTok: metadata + transcript as JSON), `python3 tools/engine.py canon <url>` (dedupe key) and `python3 tools/engine.py similarity --script a.txt --source b.txt` (originality check). Never use paid APIs or services (LLM steps run through `claude -p` on the Claude subscription; free API keys such as YouTube Data are fine). Downloaded metadata and transcripts go in `raw/` (gitignored); scratch script files go in `tmp/`.
 
 Rules:
 1. Concise, structured output. Tables and short lines. No essays.
@@ -25,11 +25,11 @@ Slash commands: /migrate (phase 0, once) · /add-url · /score · /plan-week · 
 
 ## Engine CLI (v3)
 
-`.venv/bin/python cli.py <command>`. **Dry-run is the default**: it prints the ChangeSet and saves it to `logs/`. Nothing is written to Notion without `--apply`, and the Notion client refuses writes otherwise.
+`.venv/bin/python cli.py <command>`. **Dry-run is the default**: it prints the ChangeSet and saves it to `logs/`. Nothing is written without `--apply`, and the vault (or Notion) client refuses writes otherwise. With the vault, every run pulls it first and every `--apply` run commits + pushes it (author "Content Engine").
 
 | Command | Phase | Writes? |
 |---|---|---|
-| `ping [--claude]` | P0 | no: checks Notion access, stored IDs, claude CLI |
+| `ping [--claude]` | P0 | no: checks the vault (folders, pages, git remote) or Notion, claude CLI |
 | `settings-check [--file-only]` | P0 | no: merged settings and their source (file / Engine Settings row) |
 | `snapshot-schema [--label x]` | P0 | local files only: `schema/snapshots/<date>/` |
 | `migrate-schema [--apply] [--views]` | P1 | schema only, additive (`schema/target.json`) |
@@ -42,17 +42,25 @@ Slash commands: /migrate (phase 0, once) · /add-url · /score · /plan-week · 
 | `news-radar [--no-fetch]` | P6 | News Candidates (Pending); Approved → Raw Content + Idea (Origin News) |
 | `reschedule` | P7 | Content Plan: Postponed → next open slot; Rejected → slot released; Approved + Script Chosen → Ready to Post |
 | `notify-test` | P8 | never (sends a test notification with `--apply`) |
+| `export-notion [--apply]` | P9 | vault only: one-time copy of every Notion row and page (reads Notion, never writes it) |
 
 Schedules: `scheduling/jobs.txt` + `scheduling/install.sh` (see docs/operations.md).
 
-Layout: `commands/` (one module per CLI command), `services/` (notion, claude, settings, plan, runlog, retry), `prompts/` (`<name>.v<N>.md` + `.schema.json`, never inline prompt strings), `config/` (`settings.toml` defaults, `notion_ids.toml`), `schema/` (Notion schema snapshots), `tests/`.
+Layout: `commands/` (one module per CLI command), `services/` (vault, query, notion, claude, settings, plan, runlog, retry), `prompts/` (`<name>.v<N>.md` + `.schema.json`, never inline prompt strings), `config/` (`settings.toml` defaults, `vault.toml` vault layout + two-way relations, `notion_ids.toml`), `vault-template/` (starter vault), `schema/` (Notion schema snapshots), `tests/`.
 
 Conventions:
-- Every Notion write goes through a `ChangeSet` keyed by a stable key (canonical URL, idea ID, slot key) so re-runs never duplicate.
+- Every write goes through a `ChangeSet` keyed by a stable key (canonical URL, idea ID, slot key) so re-runs never duplicate.
 - Settings: `config/settings.toml` holds the defaults; whitelisted Engine Settings rows override them (`services/settings.py` OVERRIDES). Add a knob in both places.
 - New prompt behaviour = new prompt version file (`.v2.md`); never edit a version that has produced rows.
-- Every run appends to `logs/runs.jsonl`; `--apply` runs also write a Run Log row in Notion.
+- Every run appends to `logs/runs.jsonl`; `--apply` runs also write a Run Log note in the vault.
 - Secrets live in `.env` only (see `.env.example`).
+
+## Hard rule: Ponytail
+
+All code in this repo is written with the Ponytail plugin active (`/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`; level `full`). No exceptions.
+- The smallest complete change: reuse what exists, then the standard library, then an installed dependency. No abstractions, options or "for later" code nobody asked for.
+- A known limit gets a `shortcut: <limit>, <when to upgrade>` comment. Non-trivial new logic gets one small test.
+- Before a merge to `main`: `/ponytail-review` on the branch diff and `/ponytail-debt` for the shortcut ledger.
 
 ## Git workflow
 
