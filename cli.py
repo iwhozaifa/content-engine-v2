@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Content engine CLI. Dry-run by default: nothing is written to Notion without --apply.
+"""Content engine CLI. Dry-run by default: nothing is written to the vault (or Notion) without --apply.
 
   .venv/bin/python cli.py ping [--claude]       check Notion access (and the claude CLI)
   .venv/bin/python cli.py settings-check        merged settings and where each value came from
@@ -14,6 +14,7 @@
   .venv/bin/python cli.py news-radar            RSS -> News Candidates (Pending); Approved -> ideas
   .venv/bin/python cli.py reschedule            Postponed -> next open slot; Rejected -> slot freed; Approved -> Ready to Post
   .venv/bin/python cli.py notify-test           send a test notification (Telegram or email)
+  .venv/bin/python cli.py export-notion         copy every Notion row and page into the Obsidian vault (once)
 """
 import argparse
 import importlib
@@ -37,6 +38,7 @@ COMMANDS = {
     "news-radar": "commands.news_radar",
     "reschedule": "commands.reschedule",
     "notify-test": "commands.notify_test",
+    "export-notion": "commands.export_notion",
 }
 
 
@@ -56,7 +58,13 @@ class Context:
 
     @property
     def notion(self):
-        if self._notion is None:
+        if self._notion is None and settings_mod.backend(self.settings) == "obsidian":
+            from services import vault
+            root = settings_mod.vault_path(self.settings)
+            if warning := vault.pull(root):
+                self.log.warn(warning)
+            self._notion = vault.VaultStore(root, writable=self.apply, dual=self.ids.get("dual"))
+        elif self._notion is None:
             from services.notion import Notion
             self._notion = Notion.from_settings(self.settings, writable=self.apply,
                                                 log=lambda m: self.out(f"  … {m}"))
@@ -91,7 +99,7 @@ def build_parser():
         mod = importlib.import_module(module)
         sp = sub.add_parser(name, help=mod.__doc__.splitlines()[0])
         if getattr(mod, "WRITES", False):
-            sp.add_argument("--apply", action="store_true", help="write to Notion (default: dry-run)")
+            sp.add_argument("--apply", action="store_true", help="write changes (default: dry-run)")
         sp.add_argument("--limit", type=int, help="max items this run")
         mod.add_arguments(sp)
         sp.set_defaults(module=mod)
@@ -122,6 +130,10 @@ def main(argv=None, out=print):
             ctx.log.write_notion(ctx.notion, ctx.ids)
         except Exception as e:  # noqa: BLE001
             out(f"  ! Run Log row not written: {e}")
+    if ctx.apply and hasattr(ctx._notion, "root"):
+        from services import vault
+        if warning := vault.push(ctx._notion.root, f"engine: {args.command} {ctx.log.id}"):
+            ctx.log.warn(warning)
     if ctx.apply:
         notify_run(ctx, out)
     out(ctx.log.summary())

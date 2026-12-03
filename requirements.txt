@@ -3,6 +3,7 @@ yt-dlp
 openai-whisper
 requests>=2.31
 jsonschema>=4.20
+pyyaml>=6
 
 # Dev
 pytest>=8

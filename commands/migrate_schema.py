@@ -22,6 +22,9 @@ def add_arguments(p):
 
 
 def run(ctx):
+    if settings_mod.backend(ctx.settings) == "obsidian":
+        ctx.out("migrate-schema: not needed with the Obsidian vault (notes carry their own properties).")
+        return None
     target = sch.load_target(ctx.args.target)
     cs = ChangeSet("migrate-schema")
     conflicts = []

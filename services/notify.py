@@ -22,6 +22,8 @@ NEXT_STEP = {
 
 def db_link(ids, key):
     db = ids.get("databases", {}).get(key, {}).get("database")
+    if db and "dual" in ids:  # vault: the database is a folder, so name it instead of linking to Notion
+        return f"vault folder '{db}/'"
     return f"https://www.notion.so/{db.replace('-', '')}" if db else ""
 
 
