@@ -190,3 +190,12 @@ def test_crlf_note_from_a_windows_checkout_is_read(root):
     (root / "Content Creators" / "Win.md").write_bytes(b"---\r\nName: Win\r\nState: Active\r\n---\r\nBody\r\n")
     [c] = store(root, writable=False).query("Content Creators")
     assert values(c)["State"] == "Active"
+
+
+def test_append_children_adds_a_section_and_keeps_properties(root):
+    s = store(root)
+    page = s.create_page("Weekly Plans", {"Week": P.title("Week 50"), "Status": P.select("Planned")}, [P.heading("Slots")])
+    s.append_children(page["id"], [P.heading("Added later", 3), *P.bullets(["one more slot"])])
+    fresh = store(root, writable=False)
+    assert values(fresh.get_page(page["id"]))["Status"] == "Planned"
+    assert fresh.page_text(page["id"]) == "## Slots\n### Added later\n- one more slot"
