@@ -1,4 +1,4 @@
-"""Check Notion access and the stored IDs (read-only). --claude also runs a tiny claude -p call."""
+"""Check vault (or Notion) access and the stored IDs (read-only). --claude also runs a tiny claude -p call."""
 from services.notion import NotionError, plain
 
 
@@ -33,6 +33,10 @@ def run(ctx):
         except NotionError as e:
             ctx.out(f"{name:<18} {'FAIL':<8} {e}")
             ctx.log.error(f"database {name}: {e}")
+    if hasattr(n, "root"):
+        from services import vault
+        url = vault.remote(n.root)
+        ctx.out(f"{'vault':<18} {'OK':<8} {n.root} · " + (f"syncs with {url}" if url else "no git remote: sync off"))
     if ctx.args.claude:
         r = ctx.claude.run("ping", {"word": "engine"})
         ctx.out(f"{'claude':<18} {'OK':<8} {r.model} → {r.output} ({'cached' if r.cached else f'${r.cost_usd:.4f}'})")

@@ -1,0 +1,4 @@
+.obsidian/workspace*.json
+.trash/
+*.md.tmp
+.obsidian/plugins/obsidian-git/data.json

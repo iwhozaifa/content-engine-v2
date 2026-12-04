@@ -187,7 +187,17 @@ def load(path=CONFIG / "settings.toml"):
         return Settings(tomllib.load(f))
 
 
-def load_ids(path=CONFIG / "notion_ids.toml"):
+def backend(settings=None):
+    """"obsidian" or "notion": ENGINE_BACKEND, else [storage] backend in settings.toml."""
+    return os.environ.get("ENGINE_BACKEND") or (settings or load()).get("storage.backend", "notion")
+
+
+def vault_path(settings):
+    return (ROOT / (os.environ.get("ENGINE_VAULT") or settings["vault.path"])).resolve()
+
+
+def load_ids(path=None):
+    path = path or CONFIG / ("vault.toml" if backend() == "obsidian" else "notion_ids.toml")
     with open(path, "rb") as f:
         return tomllib.load(f)
 

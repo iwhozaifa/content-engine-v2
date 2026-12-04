@@ -1,0 +1,35 @@
+filters:
+  and:
+  - file.inFolder("Scripts")
+  - file.ext == "md"
+views:
+- type: table
+  name: Cards
+  filters:
+    and:
+    - note["Status"] == "Card Ready" || note["Status"] == "Script Chosen" || note["Status"] == "Needs revision"
+  order:
+  - file.name
+  - note.Status
+  - note.Chosen variation
+  - note.Idea
+  - note.Plan item
+  - note.Version
+  - note.Est. seconds
+  - note.Similarity flag A
+  - note.Similarity flag B
+  sort:
+  - property: note.file.mtime
+    direction: DESC
+- type: table
+  name: All scripts
+  order:
+  - file.name
+  - note.Status
+  - note.Idea
+  - note.Version
+  - note.Word count
+  - note.Est. seconds
+  sort:
+  - property: note.file.mtime
+    direction: DESC

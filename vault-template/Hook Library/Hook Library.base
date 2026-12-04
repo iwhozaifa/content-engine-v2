@@ -1,0 +1,14 @@
+filters:
+  and:
+  - file.inFolder("Hook Library")
+  - file.ext == "md"
+views:
+- type: table
+  name: Hooks
+  order:
+  - file.name
+  - note.Family
+  - note.Example
+  - note.Times used
+  - note.Status
+  - note.Best result

@@ -1,0 +1,61 @@
+filters:
+  and:
+  - file.inFolder("Idea Bank")
+  - file.ext == "md"
+views:
+- type: table
+  name: All ideas
+  order:
+  - file.name
+  - note.Status
+  - note.Priority
+  - note.Pillar
+  - note.Fit score
+  - note.Brand fit
+  - note.Brand fit pass
+  - note.Format
+  - note.Origin
+  - note.Sources
+  sort:
+  - property: note.Fit score
+    direction: DESC
+- type: table
+  name: Slot pool
+  filters:
+    and:
+    - note["Status"] == "Shortlisted" || note["Status"] == "Approved"
+    - note["Brand fit pass"] == true
+  order:
+  - file.name
+  - note.Status
+  - note.Priority
+  - note.Fit score
+  - note.Brand fit
+  - note.Pillar
+  - note.Topic tags
+  sort:
+  - property: note.Fit score
+    direction: DESC
+- type: table
+  name: Board
+  groupBy:
+    property: note.Status
+    direction: ASC
+  order:
+  - file.name
+  - note.Priority
+  - note.Fit score
+  - note.Pillar
+  sort:
+  - property: note.Fit score
+    direction: DESC
+- type: table
+  name: Needs Input
+  filters:
+    and:
+    - note["Status"] == "Needs Input"
+  order:
+  - file.name
+  - note.Priority
+  - note.Sources
+  - note.Engine notes

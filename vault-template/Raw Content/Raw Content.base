@@ -1,0 +1,33 @@
+filters:
+  and:
+  - file.inFolder("Raw Content")
+  - file.ext == "md"
+views:
+- type: table
+  name: Inbox
+  filters:
+    and:
+    - note["Status"] == "New" || note["Status"] == "Needs Input"
+  order:
+  - file.name
+  - note.Status
+  - note.Priority
+  - note.Video URL
+  - note.Fetch status
+  - note.Fetch error
+- type: table
+  name: All sources
+  order:
+  - file.name
+  - note.Status
+  - note.Platform
+  - note.Creator
+  - note.Views
+  - note.Engine trend score
+  - note.Fetch status
+  - note.Added
+  - note.Idea
+  - note.Video URL
+  sort:
+  - property: note.Added
+    direction: DESC

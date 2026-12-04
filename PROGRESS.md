@@ -14,10 +14,12 @@ Plan: phases P0–P8 (see CLAUDE.md for the workflow). Update this file at the e
 | P6 News radar | feature/p6-news-radar | Merged | v0.8.0 |
 | P7 Approval + reschedule | feature/p7-reschedule | Merged | v0.9.0 |
 | P8 Scheduling, notifications, hardening | feature/p8-scheduling-hardening | Merged | v0.10.0 |
+| P9 Obsidian vault replaces Notion | feature/p9-obsidian-vault | Merged | v0.11.0 |
 
 ## Waiting on you
 | Item | Needed for | Status |
 |---|---|---|
+| Create the private vault repo for `C:\Users\HP\Desktop\content-vault` and connect it (docs/operations.md §0), configure Obsidian Git | Vault sync across devices | open |
 | YouTube login in Firefox (or `ENGINE_COOKIES_FILE`) | `tools/fetch.py` on this machine: YouTube currently answers "Sign in to confirm you're not a bot" (same before and after the reorg) | open |
 | Rename `Hook Library.csv` → `Hook Library`, `CTA Bank.csv` → `CTA Bank` (Notion renames need your OK; the engine uses IDs so nothing depends on it) | Tidiness | open |
 | Set State = Active on the creators to scan (only Jack Roberts exists, State = Suggested), ideally 1 YouTube + 1 Instagram + 1 TikTok | P3 done test with real creators | open |
@@ -105,3 +107,10 @@ All phases P0–P8 merged; 88 tests. Commands: ping, settings-check, snapshot-sc
 - Fresh clone in `~/engine-setup-test`, following `docs/setup-guide.pdf`: `scripts/setup.sh` OK (9 min, 88 tests); `ping --claude` OK (14 Notion objects + Claude); dry-run of all 8 commands clean; scan of Jack Roberts (5 videos, 3 rich); TikTok link → idea (correctly rejected, off-brand); YouTube link → Needs Input (bot check, as before); `scheduling/run.sh` works with a bare environment and its lock skips overlapping runs.
 - Not tested: installing the timers (left for the production machine), apt-get step (needs sudo; packages already present).
 - Fix: `setup.sh` false "claude CLI not found" (squash of `fix/setup-claude-check`).
+
+## P9 log (2026-12-04)
+- Why: the Notion plan ran out. Vault backend behind the existing client interface; commands unchanged. Ponytail rule added.
+- Tests: 98 passing (10 new vault tests: round trip, dry-run guard, hand-written notes, settings-set, add-url + rerun, link note → idea, reschedule, git sync, export, notification).
+- Live check: `export-notion` dry-run read 154 rows + 3 pages from Notion; `--apply` into a scratch vault worked (ideas, cards, relations, settings: 25 overrides, no errors). ping/weekly-plan/reschedule/settings-set ran on that vault; `--apply` runs committed as "Content Engine".
+- Known limits: Notion formulas/rollups not recalculated (weekly-plan ranks by Fit score + Brand fit); a pull conflict is aborted and reported, not auto-merged.
+- 2026-12-04: Notion data exported to the Desktop vault, Notion-style layout added. /ponytail-debt: 1 marker (formulas/rollups), 0 without trigger. /ponytail-review: 2 should-fix (Git plugin settings per device, append test), both fixed. 100 tests. Merged to main with your OK.

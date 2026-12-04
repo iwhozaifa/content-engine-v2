@@ -1,0 +1,20 @@
+filters:
+  and:
+  - file.inFolder("Run Log")
+  - file.ext == "md"
+views:
+- type: table
+  name: Recent runs
+  limit: 50
+  order:
+  - file.name
+  - note.Command
+  - note.Mode
+  - note.Status
+  - note.Started
+  - note.Created
+  - note.Updated
+  - note.Errors
+  sort:
+  - property: note.Started
+    direction: DESC

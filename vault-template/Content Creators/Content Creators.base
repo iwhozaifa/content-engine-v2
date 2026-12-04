@@ -1,0 +1,39 @@
+filters:
+  and:
+  - file.inFolder("Content Creators")
+  - file.ext == "md"
+views:
+- type: table
+  name: All creators
+  order:
+  - file.name
+  - note.State
+  - note.Platforms
+  - note.Niche
+  - note.Priority
+  - note.Last scanned
+  - note.Baseline views
+  - note.Profile URL
+  - note.Scan error
+- type: table
+  name: Active
+  filters:
+    and:
+    - note["State"] == "Active"
+  order:
+  - file.name
+  - note.Platforms
+  - note.Last scanned
+  - note.Baseline views
+  - note.Scan error
+- type: table
+  name: Suggested
+  filters:
+    and:
+    - note["State"] == "Suggested"
+  order:
+  - file.name
+  - note.Platforms
+  - note.Suggested by
+  - note.Suggestion reason
+  - note.Profile URL

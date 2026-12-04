@@ -4,6 +4,18 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), ver
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-04 (P9 Obsidian vault)
+
+### Added
+- `services/vault.py`: Obsidian vault backend with the Notion client's interface (one note per row, YAML properties, `[[wikilink]]` relations with two-way mirroring, Markdown bodies), plus git pull before runs and commit + push after `--apply` runs.
+- `export-notion [--apply]`: one-time read-only copy of every Notion row and page into the vault (formulas and rollups are skipped).
+- `vault-template/` starter vault, `config/vault.toml`, `[storage]` / `[vault]` settings (`ENGINE_BACKEND`, `ENGINE_VAULT`).
+- Ponytail hard rule in CLAUDE.md.
+- Notion-style vault layout: a Bases view file per database, Home dashboard, Notion CSS snippet, property types.
+
+### Changed
+- Default backend is the vault; `migrate-schema` is a no-op there. Notifications name the vault folder. GitHub Actions checks out the vault repo (`VAULT_REPO`, `VAULT_REPO_TOKEN`). `pyyaml` added. Slash commands and docs point at the vault.
+
 ## [0.10.1] - 2026-10-29 (setup fix)
 
 ### Added

@@ -1,0 +1,58 @@
+# Obsidian vault layout (used when [storage] backend = "obsidian").
+# pages: note paths without .md. databases: one folder per collection (database = data_source = folder).
+
+[pages]
+content_engine = "Home"
+brand_profile = "Engine/Brand Profile"
+engine_settings = "Engine/Engine Settings"
+voice_guide = "Engine/Brand Voice & Style Guide"
+
+[databases.content_creators]
+database = "Content Creators"
+data_source = "Content Creators"
+
+[databases.raw_content]
+database = "Raw Content"
+data_source = "Raw Content"
+
+[databases.idea_bank]
+database = "Idea Bank"
+data_source = "Idea Bank"
+
+[databases.scripts]
+database = "Scripts"
+data_source = "Scripts"
+
+[databases.content_plan]
+database = "Content Plan"
+data_source = "Content Plan"
+
+[databases.hook_library]
+database = "Hook Library"
+data_source = "Hook Library"
+
+[databases.cta_bank]
+database = "CTA Bank"
+data_source = "CTA Bank"
+
+[databases.run_log]
+database = "Run Log"
+data_source = "Run Log"
+
+[databases.news_candidates]
+database = "News Candidates"
+data_source = "News Candidates"
+
+[databases.weekly_plans]
+database = "Weekly Plans"
+data_source = "Weekly Plans"
+
+# Two-way relations (Notion filled the other side automatically; the vault mirrors it on every write).
+[dual]
+"Idea Bank/Sources" = "Raw Content/Idea"
+"Content Creators/Raw Content" = "Raw Content/Creator"
+"Content Plan/Idea" = "Idea Bank/Plan item"
+"Content Plan/Content card" = "Scripts/Plan item"
+"Content Plan/Weekly plan" = "Weekly Plans/Plan items"
+"Idea Bank/News candidate" = "News Candidates/Idea"
+"Idea Bank/Scripts" = "Scripts/Idea"
