@@ -1,0 +1,17 @@
+filters:
+  and:
+  - file.inFolder("Weekly Plans")
+  - file.ext == "md"
+views:
+- type: table
+  name: Weeks
+  order:
+  - file.name
+  - note.Week start
+  - note.Status
+  - note.Slots
+  - note.Filled
+  - note.Summary
+  sort:
+  - property: note.Week start
+    direction: DESC

@@ -184,3 +184,9 @@ def test_hand_written_link_note_becomes_an_idea(root, tmp_path, monkeypatch, fet
     assert raw["id"] == "Raw Content/Link" and values(raw)["Status"] == "Processed"
     assert values(idea)["Sources"] == [raw["id"]] and values(idea)["Priority"] == "Must-Do"
     assert values(raw)["Idea"] == [idea["id"]]
+
+
+def test_crlf_note_from_a_windows_checkout_is_read(root):
+    (root / "Content Creators" / "Win.md").write_bytes(b"---\r\nName: Win\r\nState: Active\r\n---\r\nBody\r\n")
+    [c] = store(root, writable=False).query("Content Creators")
+    assert values(c)["State"] == "Active"

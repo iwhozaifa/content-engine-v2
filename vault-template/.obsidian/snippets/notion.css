@@ -1,0 +1,118 @@
+/* Notion look for the Content Engine vault. Mostly Obsidian theme variables, so it survives app updates. */
+
+body {
+  --font-text-theme: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
+  --font-interface-theme: var(--font-text-theme);
+  --font-monospace-theme: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace;
+  --font-text-size: 16px;
+  --line-height-normal: 1.55;
+  --file-line-width: 760px;
+  --radius-s: 4px;
+  --radius-m: 6px;
+
+  --inline-title-size: 2.5em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.2;
+  --h1-size: 1.875em; --h1-weight: 650; --h1-line-height: 1.3;
+  --h2-size: 1.5em;   --h2-weight: 600; --h2-line-height: 1.3;
+  --h3-size: 1.25em;  --h3-weight: 600; --h3-line-height: 1.3;
+  --heading-spacing: 1.6em;
+
+  --table-header-weight: 500;
+  --table-header-size: 0.875em;
+  --table-cell-vertical-alignment: top;
+  --callout-radius: 4px;
+  --callout-padding: 14px 16px 14px 12px;
+  --code-size: 0.875em;
+}
+
+.theme-light {
+  --background-primary: #ffffff;
+  --background-primary-alt: #fbfbfa;
+  --background-secondary: #f7f7f5;
+  --background-modifier-hover: rgba(55, 53, 47, 0.06);
+  --background-modifier-border: rgba(55, 53, 47, 0.09);
+  --text-normal: rgb(55, 53, 47);
+  --text-muted: rgba(55, 53, 47, 0.65);
+  --text-faint: rgba(55, 53, 47, 0.45);
+  --text-accent: rgb(35, 131, 226);
+  --interactive-accent: rgb(35, 131, 226);
+  --link-color: rgb(55, 53, 47);
+  --link-unresolved-color: rgba(55, 53, 47, 0.65);
+  --table-border-color: rgba(55, 53, 47, 0.09);
+  --table-header-color: rgba(55, 53, 47, 0.65);
+  --table-header-background: transparent;
+  --code-background: rgba(135, 131, 120, 0.15);
+  --code-normal: #eb5757;
+  --tag-background: rgba(227, 226, 224, 0.5);
+  --tag-color: rgb(50, 48, 44);
+}
+
+.theme-dark {
+  --background-primary: #191919;
+  --background-primary-alt: #202020;
+  --background-secondary: #202020;
+  --background-modifier-hover: rgba(255, 255, 255, 0.055);
+  --background-modifier-border: rgba(255, 255, 255, 0.094);
+  --text-normal: rgba(255, 255, 255, 0.81);
+  --text-muted: rgba(255, 255, 255, 0.46);
+  --text-faint: rgba(255, 255, 255, 0.28);
+  --text-accent: rgb(82, 156, 202);
+  --interactive-accent: rgb(35, 131, 226);
+  --link-color: rgba(255, 255, 255, 0.81);
+  --table-border-color: rgba(255, 255, 255, 0.094);
+  --table-header-color: rgba(255, 255, 255, 0.46);
+  --table-header-background: transparent;
+  --code-background: rgba(135, 131, 120, 0.15);
+  --code-normal: #ff7369;
+  --tag-background: rgba(255, 255, 255, 0.094);
+  --tag-color: rgba(255, 255, 255, 0.81);
+}
+
+/* Links read like Notion: text colour, faint underline. */
+.markdown-rendered a.internal-link,
+.markdown-rendered a.external-link {
+  text-decoration: underline;
+  text-decoration-color: var(--background-modifier-border);
+  text-underline-offset: 3px;
+}
+.markdown-rendered a.internal-link:hover,
+.markdown-rendered a.external-link:hover { text-decoration-color: var(--text-muted); }
+
+/* Tables: thin grid, muted header, no zebra, comfortable cells. */
+.markdown-rendered table { border-collapse: collapse; font-size: 0.9375em; }
+.markdown-rendered th,
+.markdown-rendered td { border: 1px solid var(--table-border-color); padding: 7px 10px; }
+.markdown-rendered tbody tr:nth-child(odd) { background: transparent; }
+
+/* Callouts and the folded "Engine data" block: Notion's grey callout. */
+.callout {
+  --callout-color: 128, 128, 128;
+  background: var(--background-secondary);
+  border: none;
+  mix-blend-mode: normal;
+}
+.callout-title { color: var(--text-normal); font-weight: 500; }
+
+/* Properties panel = Notion's property list: muted labels, no box. */
+.metadata-container {
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-label-font-size: 0.875em;
+  --metadata-input-font-size: 0.875em;
+  --metadata-border-width: 0;
+  --metadata-padding: 4px 0 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  margin-bottom: 1.5em;
+}
+.metadata-property[data-property-key="engine_id"] { display: none; }
+
+/* Wide pages (Home, database notes): add `cssclasses: [wide]` to a note. */
+.wide { --file-line-width: 1200px; }
+
+/* Bases views embedded in a page sit flush like Notion linked databases. */
+.markdown-rendered .internal-embed.bases-embed,
+.markdown-rendered .bases-embed { border: none; padding: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

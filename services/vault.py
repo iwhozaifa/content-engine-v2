@@ -105,7 +105,7 @@ class VaultStore:
 
     def _read(self, path):
         """(frontmatter, body lines, line number where the body starts)."""
-        lines = path.read_text(encoding="utf-8").split("\n")
+        lines = path.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")  # Windows checkouts may be CRLF
         if lines[0].strip() == "---" and "---" in lines[1:]:
             close = lines.index("---", 1)
             fm = yaml.safe_load("\n".join(lines[1:close])) or {}
@@ -339,7 +339,7 @@ class VaultStore:
         """Only table rows are edited in place (settings-set); the row keeps its '> ' prefix inside a callout."""
         pid, line = block_id.rsplit("#", 1)
         path = self._path(pid)
-        lines = path.read_text(encoding="utf-8").split("\n")
+        lines = path.read_text(encoding="utf-8").replace("\r\n", "\n").split("\n")
         old = lines[int(line)]
         if not old.strip().startswith(("|", ">")) or "table_row" not in body:
             raise NotImplementedError(f"update_block only edits table rows, not line {line} of {self._rel(path)}")

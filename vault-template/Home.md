@@ -1,40 +1,71 @@
+---
+cssclasses:
+  - wide
+---
 # Content Engine
 
-The engine reads and writes the notes in this vault. You fill in the parts below; it does the rest.
-Every engine run pulls this repo first and commits + pushes what it changed.
+> [!note] How this works
+> The engine reads and writes the notes in this vault; approvals are yours. Every engine run pulls this vault from GitHub first, and every `--apply` run commits and pushes what it changed.
 
-## What you fill in
+**Engine** · [[Engine/Engine Settings|⚙️ Engine Settings]] · [[Engine/Brand Profile|🧬 Brand Profile]] · [[Engine/Brand Voice & Style Guide|🎙️ Brand Voice & Style Guide]]
 
-| Where | What |
-|---|---|
-| [[Engine/Engine Settings]] | Thresholds, cadence, switches. Change the Value column; the next run uses it. |
-| [[Engine/Brand Profile]] | Niche, audience, pillars. Fill every ⚠️ CREATOR INPUT REQUIRED section. |
-| [[Engine/Brand Voice & Style Guide]] | How scripts sound. "Rules learned" is mandatory for the engine. |
-| `Content Creators/` | One note per creator to scan (see below). |
-| `Raw Content/` | A link to process: a note with `Video URL`, `Status: New` (and `Priority: Must-Do` if it must go in), then `cli.py add-url --from-notion`. Or run `cli.py add-url <url> --must-do`. |
-| `Idea Bank/`, `Content Plan/`, `Scripts/`, `News Candidates/` | Approvals are yours: set `Status` / `Approval` / `Chosen variation` on the notes the engine creates. |
+## 📅 Content Plan
 
-## New creator note (Content Creators/<Name>.md)
+![[Content Plan/Content Plan.base#Awaiting approval]]
 
-```yaml
+![[Content Plan/Content Plan.base#Calendar]]
+
+## 🎬 Content cards
+
+![[Scripts/Scripts.base#Cards]]
+
+## 💡 Idea Bank
+
+![[Idea Bank/Idea Bank.base#Slot pool]]
+
+## 📰 News
+
+![[News Candidates/News Candidates.base#Pending]]
+
+## 📥 Inbox
+
+![[Raw Content/Raw Content.base#Inbox]]
+
+## 🧑‍💻 Creators
+
+![[Content Creators/Content Creators.base#Active]]
+
+## 📚 Libraries
+
+[[Hook Library/Hook Library.base|🪝 Hook Library]] · [[CTA Bank/CTA Bank.base|📣 CTA Bank]] · [[Weekly Plans/Weekly Plans.base|🗓️ Weekly Plans]] · [[Run Log/Run Log.base|🧾 Run Log]]
+
 ---
-Name: Creator Name
-Platform: YouTube
-Profile URL: https://www.youtube.com/@handle
-State: Active
----
-```
 
-## New link note (Raw Content/<anything>.md)
+> [!tip]- Add a link to process
+> New note in `Raw Content/` with these properties, then run `cli.py add-url --from-notion --apply` (or wait for the 09:00 run). Faster: `cli.py add-url <url> --must-do --apply`.
+> ```yaml
+> Title: Why most AI freelancers stall
+> Video URL: https://www.instagram.com/reel/abc123/
+> Status: New
+> Priority: Must-Do
+> ```
 
-```yaml
----
-Title: Why most AI freelancers stall
-Video URL: https://www.instagram.com/reel/abc123/
-Status: New
-Priority: Must-Do
----
-```
+> [!tip]- Add a creator to scan
+> New note in `Content Creators/`:
+> ```yaml
+> Name: Creator Name
+> Platforms: [YouTube]
+> Profile URL: https://www.youtube.com/@handle
+> State: Active
+> ```
 
-Property names match the old Notion columns, so an exported note is the best example to copy.
-Never edit `engine_id`, and never edit the "Engine data" callout on a card.
+> [!tip]- Approve things
+> | Where | Set |
+> |---|---|
+> | Idea Bank | `Status` → Approved |
+> | Content Plan | `Approval` → Approved / Postponed / Rejected |
+> | Scripts (cards) | `Chosen variation` → A or B; or `Feedback` + `Status` → Needs revision |
+> | News Candidates | `Approval` → Approved |
+
+> [!warning]- Don't edit
+> `engine_id` (hidden) and a card's "Engine data" block. Property names match the old Notion columns; copy an existing note when in doubt.

@@ -1,0 +1,50 @@
+filters:
+  and:
+  - file.inFolder("Content Plan")
+  - file.ext == "md"
+views:
+- type: table
+  name: Calendar
+  order:
+  - file.name
+  - note.Date
+  - note.Day
+  - note.Status
+  - note.Approval
+  - note.Topic locked
+  - note.Suggested post date
+  - note.Platforms
+  - note.Format
+  - note.Idea
+  - note.Content card
+  sort:
+  - property: note.Date
+    direction: ASC
+- type: table
+  name: Awaiting approval
+  filters:
+    and:
+    - note["Approval"] == "Pending"
+    - note["Topic locked"] == true
+  order:
+  - file.name
+  - note.Date
+  - note.Idea
+  - note.Content card
+  - note.Suggested post date
+  sort:
+  - property: note.Date
+    direction: ASC
+- type: table
+  name: By status
+  groupBy:
+    property: note.Status
+    direction: ASC
+  order:
+  - file.name
+  - note.Date
+  - note.Approval
+  - note.Idea
+  sort:
+  - property: note.Date
+    direction: ASC

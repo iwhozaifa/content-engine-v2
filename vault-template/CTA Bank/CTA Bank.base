@@ -1,0 +1,13 @@
+filters:
+  and:
+  - file.inFolder("CTA Bank")
+  - file.ext == "md"
+views:
+- type: table
+  name: CTAs
+  order:
+  - file.name
+  - note.Objective
+  - note.Exact wording
+  - note.Content job
+  - note.Notes

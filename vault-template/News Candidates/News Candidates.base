@@ -1,0 +1,35 @@
+filters:
+  and:
+  - file.inFolder("News Candidates")
+  - file.ext == "md"
+views:
+- type: table
+  name: Pending
+  filters:
+    and:
+    - note["Approval"] == "Pending"
+  order:
+  - file.name
+  - note.Brand fit
+  - note.Urgency
+  - note.Pillar
+  - note.Suggested angle
+  - note.Source
+  - note.Found at
+  - note.Source URL
+  sort:
+  - property: note.Found at
+    direction: DESC
+- type: table
+  name: All news
+  order:
+  - file.name
+  - note.Approval
+  - note.Brand fit
+  - note.Urgency
+  - note.Source
+  - note.Published
+  - note.Idea
+  sort:
+  - property: note.Found at
+    direction: DESC
