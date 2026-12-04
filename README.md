@@ -2,6 +2,7 @@
 
 An Obsidian vault (its own private GitHub repo, synced both ways) is the UI and the approval surface. Claude does the work. Notion still works as a backend (`[storage] backend = "notion"`); setting up the vault: [docs/operations.md §0](docs/operations.md). This repo holds the engine: the URL fetcher, the engine CLI, versioned prompts and the schedules.
 
+- **Not technical? Use Claude Desktop:** [docs/START HERE.md](docs/START%20HERE.md).
 - **New here / first install:** see [docs/getting-started.md](docs/getting-started.md) (install, Notion phase 0, the phase 1 done test).
 - **Rules every run follows:** [CLAUDE.md](CLAUDE.md).
 - **Where the build is:** [PROGRESS.md](PROGRESS.md) · [CHANGELOG.md](CHANGELOG.md).

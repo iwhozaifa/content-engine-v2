@@ -9,6 +9,8 @@ Read these before every task:
 
 Databases: Content Creators, Raw Content, Idea Bank, Scripts, Content Plan, Hook Library, CTA Bank (+ Run Log, News Candidates, Weekly Plans). Each is a vault folder, one note per row, properties in YAML frontmatter, relations as `[[Folder/Note]]` links. Check property names in existing notes before writing; never change `engine_id`.
 
+First run: if `.venv` is missing, tell the user to run `/setup` before anything else. On Windows, every `.venv/bin/python` below means `.venv/Scripts/python.exe`.
+
 Helpers (free, local): `.venv/bin/python cli.py <command>` (the engine CLI, see below), `.venv/bin/python tools/fetch.py <url> ...` (YouTube, Instagram, TikTok: metadata + transcript as JSON), `python3 tools/engine.py canon <url>` (dedupe key) and `python3 tools/engine.py similarity --script a.txt --source b.txt` (originality check). Never use paid APIs or services (LLM steps run through `claude -p` on the Claude subscription; free API keys such as YouTube Data are fine). Downloaded metadata and transcripts go in `raw/` (gitignored); scratch script files go in `tmp/`.
 
 Rules:
@@ -21,7 +23,7 @@ Rules:
 7. Scripts are spoken lines only unless Engine Settings "Production extras" is On (switched On 2026-10-28 for engine content cards: B-roll, on-screen text, captions, titles, thumbnails). If it is Off, cards are spoken lines only.
 8. If a step fails, record it on the row (Fetch status / Fetch error, or a note), finish the rest, and report what failed at the end.
 
-Slash commands: /migrate (phase 0, once) · /add-url · /score · /plan-week · /cards · /news · /reschedule · /research · /write · /revise · /options · /carousel (/write and /revise remain for Approved ideas outside the weekly plan; /cards is the v3 flow)
+Slash commands: /setup (install + health check) · /migrate (phase 0, once) · /add-url · /score · /plan-week · /cards · /news · /reschedule · /research · /write · /revise · /options · /carousel (/write and /revise remain for Approved ideas outside the weekly plan; /cards is the v3 flow)
 
 ## Engine CLI (v3)
 

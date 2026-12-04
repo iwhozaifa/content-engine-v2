@@ -4,6 +4,18 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), ver
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-04 (P10 Claude Desktop for non-technical users)
+
+### Added
+- `/setup` slash command: install + health check + schedules from Claude Desktop's Code tab, no terminal.
+- `scripts/setup.ps1`: Windows-native install (winget: Python, ffmpeg, Git; Claude Code CLI).
+- `register-tasks.ps1 -Native`: Windows schedules without WSL; tasks run on battery and catch up missed runs.
+- `docs/START HERE.md`: one-page guide for Claude Desktop users.
+
+### Changed
+- `setup.sh` installs the Claude Code CLI on macOS if missing. `find_binary` also looks in `~/.local/bin`.
+- CLAUDE.md: send new users to `/setup`; Windows Python path.
+
 ## [0.11.0] - 2026-12-04 (P9 Obsidian vault)
 
 ### Added

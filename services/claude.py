@@ -91,6 +91,11 @@ def find_binary(configured=""):
     on_path = shutil.which("claude")
     if on_path:
         return on_path
+    # the native installer (scripts/setup.*) puts it here; GUI-launched processes often lack it on PATH
+    for name in ("claude", "claude.exe"):
+        native = Path.home() / ".local" / "bin" / name
+        if native.exists():
+            return str(native)
     bundled = sorted(glob.glob(os.path.expanduser(
         "~/.vscode-server/extensions/anthropic.claude-code-*/resources/native-binary/claude")))
     if bundled:

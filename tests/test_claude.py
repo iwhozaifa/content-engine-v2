@@ -61,3 +61,14 @@ def test_result_text_with_fences_parses():
     assert parse_output(out)[0] == {"ok": True}
     with pytest.raises(RetryableError):
         parse_output("not json")
+
+
+def test_find_binary_falls_back_to_native_install(tmp_path, monkeypatch):
+    from services.claude import find_binary
+    exe = tmp_path / ".local" / "bin" / "claude.exe"
+    exe.parent.mkdir(parents=True)
+    exe.touch()
+    monkeypatch.setattr("pathlib.Path.home", lambda: tmp_path)
+    monkeypatch.setattr("shutil.which", lambda _: None)
+    monkeypatch.delenv("CLAUDE_BIN", raising=False)
+    assert find_binary() == str(exe)

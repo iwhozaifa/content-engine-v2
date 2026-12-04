@@ -15,10 +15,13 @@ Plan: phases P0–P8 (see CLAUDE.md for the workflow). Update this file at the e
 | P7 Approval + reschedule | feature/p7-reschedule | Merged | v0.9.0 |
 | P8 Scheduling, notifications, hardening | feature/p8-scheduling-hardening | Merged | v0.10.0 |
 | P9 Obsidian vault replaces Notion | feature/p9-obsidian-vault | Merged | v0.11.0 |
+| P10 Claude Desktop (Mac + Windows) | feature/p10-desktop | Merged | v0.12.0 |
 
 ## Waiting on you
 | Item | Needed for | Status |
 |---|---|---|
+| Add `.claude/settings.json` allowlist for the engine CLI (auto mode blocked Claude from writing it) | No permission prompts in Claude Desktop | open |
+| Test `/setup` + `register-tasks.ps1 -Native` on a real Windows PC and a Mac; check whether the claude CLI reuses the Desktop login | P10 done test | open |
 | Create the private vault repo for `C:\Users\HP\Desktop\content-vault` and connect it (docs/operations.md §0), configure Obsidian Git | Vault sync across devices | open |
 | YouTube login in Firefox (or `ENGINE_COOKIES_FILE`) | `tools/fetch.py` on this machine: YouTube currently answers "Sign in to confirm you're not a bot" (same before and after the reorg) | open |
 | Rename `Hook Library.csv` → `Hook Library`, `CTA Bank.csv` → `CTA Bank` (Notion renames need your OK; the engine uses IDs so nothing depends on it) | Tidiness | open |
