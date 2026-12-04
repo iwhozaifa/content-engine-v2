@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def engine_settings_rows():
     """Table rows of the Engine Settings page source, as the Notion API would return them."""
     rows = []
-    for line in (ROOT / "docs" / "notion-pages" / "Engine Settings.md").read_text(encoding="utf-8").splitlines():
+    for line in (ROOT / "vault-template" / "Engine" / "Engine Settings.md").read_text(encoding="utf-8").splitlines():
         if line.startswith("|") and not re.match(r"^\|\s*-", line):
             rows.append([c.strip() for c in line.strip("|").split("|")])
     return rows
@@ -64,3 +64,20 @@ def test_load_env_does_not_override(tmp_path, monkeypatch):
     S.load_env(env)
     import os
     assert os.environ["FOO_TEST"] == "bar" and os.environ["KEEP_TEST"] == "old"
+
+
+def test_timezone_row_overrides_and_template_blank_is_skipped():
+    s = S.load()
+    _, errors = s.apply_rows([["Timezone", "[ ] (e.g. Europe/London)"]])
+    assert errors == [] and s["general.timezone"] == "UTC"
+    _, errors = s.apply_rows([["Timezone", "Mars/Olympus"]])
+    assert len(errors) == 1 and s["general.timezone"] == "UTC"
+    s.apply_rows([["Timezone", "Asia/Karachi"]])
+    assert s["general.timezone"] == "Asia/Karachi"
+
+
+def test_save_db_ids_creates_file_from_example(tmp_path):
+    (tmp_path / "notion_ids.example.toml").write_text((S.CONFIG / "notion_ids.example.toml").read_text(encoding="utf-8"), encoding="utf-8")
+    path = tmp_path / "notion_ids.toml"
+    assert S.save_db_ids("extra_db", "d1", "s1", path=path)
+    assert S.load_ids(path)["databases"]["extra_db"] == {"database": "d1", "data_source": "s1"}

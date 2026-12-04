@@ -4,6 +4,17 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), ver
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-04 (P11 templates + onboarding)
+
+### Added
+- `/onboard`: connect an existing Obsidian vault (asks for its path, adds only missing folders) or create one from `vault-template/`, then an interview that fills Brand Profile, Brand Voice & Style Guide and Engine Settings.
+- Engine Settings `Timezone` row (overrides `general.timezone`, validated). Rows still marked `[ ]` are skipped.
+- `config/notion_ids.example.toml` (blank); used when `config/notion_ids.toml` is absent.
+
+### Changed
+- `vault-template/Engine/` notes are blank templates; every user's brand lives only in their own vault. `general.timezone` defaults to UTC; `dna_file` falls back to the blank template.
+- Personal data is gitignored: `docs/brand/`, `config/notion_ids.toml`, `schema/snapshots/`. History was rewritten to remove them.
+
 ## [0.12.0] - 2026-12-04 (P10 Claude Desktop for non-technical users)
 
 ### Added

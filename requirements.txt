@@ -4,6 +4,7 @@ openai-whisper
 requests>=2.31
 jsonschema>=4.20
 pyyaml>=6
+tzdata              # timezone names on Windows (no system tz database)
 
 # Dev
 pytest>=8

@@ -1,15 +1,15 @@
 # Content Engine v2 (Claude Code + Obsidian)
 
-This folder runs creator's content engine. An Obsidian vault (Markdown notes, its own private GitHub repo at `$ENGINE_VAULT`, default `../content-vault`) is the database and UI; Claude Code (and Claude Cowork for browsing) does the work. Notion is still supported as a backend (`[storage] backend = "notion"`) but is no longer the default.
+This folder runs a creator's content engine. An Obsidian vault (Markdown notes, its own private GitHub repo at `$ENGINE_VAULT`, default `../content-vault`) is the database and UI; Claude Code (and Claude Cowork for browsing) does the work. Notion is still supported as a backend (`[storage] backend = "notion"`) but is no longer the default.
 
 Read these before every task:
 - **Engine Settings** (vault note `Engine/Engine Settings.md`): thresholds, lengths, platforms, what's switched on.
 - **Brand Voice & Style Guide** (vault note `Engine/Brand Voice & Style Guide.md`): how scripts sound. Rules in its "Rules learned" section are mandatory.
-- **docs/brand/Content_DNA.md**: niche, audience, pillars and weights, content jobs, growth phase, guardrails. If the vault copy (`Engine/Brand Profile.md`) has a newer version number, use that and tell me to update this file.
+- **Brand Profile** (vault note `Engine/Brand Profile.md`, the Content DNA): niche, audience, pillars and weights, content jobs, growth phase, guardrails.
 
 Databases: Content Creators, Raw Content, Idea Bank, Scripts, Content Plan, Hook Library, CTA Bank (+ Run Log, News Candidates, Weekly Plans). Each is a vault folder, one note per row, properties in YAML frontmatter, relations as `[[Folder/Note]]` links. Check property names in existing notes before writing; never change `engine_id`.
 
-First run: if `.venv` is missing, tell the user to run `/setup` before anything else. On Windows, every `.venv/bin/python` below means `.venv/Scripts/python.exe`.
+First run: if `.venv` is missing, tell the user to run `/setup`. If no vault is connected (`cli.py ping` fails on the vault) or the vault's Brand Profile still contains `[ ]`, tell them to run `/onboard`. On Windows, every `.venv/bin/python` below means `.venv/Scripts/python.exe`.
 
 Helpers (free, local): `.venv/bin/python cli.py <command>` (the engine CLI, see below), `.venv/bin/python tools/fetch.py <url> ...` (YouTube, Instagram, TikTok: metadata + transcript as JSON), `python3 tools/engine.py canon <url>` (dedupe key) and `python3 tools/engine.py similarity --script a.txt --source b.txt` (originality check). Never use paid APIs or services (LLM steps run through `claude -p` on the Claude subscription; free API keys such as YouTube Data are fine). Downloaded metadata and transcripts go in `raw/` (gitignored); scratch script files go in `tmp/`.
 
@@ -23,7 +23,7 @@ Rules:
 7. Scripts are spoken lines only unless Engine Settings "Production extras" is On (switched On 2026-10-28 for engine content cards: B-roll, on-screen text, captions, titles, thumbnails). If it is Off, cards are spoken lines only.
 8. If a step fails, record it on the row (Fetch status / Fetch error, or a note), finish the rest, and report what failed at the end.
 
-Slash commands: /setup (install + health check) · /migrate (phase 0, once) · /add-url · /score · /plan-week · /cards · /news · /reschedule · /research · /write · /revise · /options · /carousel (/write and /revise remain for Approved ideas outside the weekly plan; /cards is the v3 flow)
+Slash commands: /setup (install + health check) · /onboard (connect or create the vault, brand interview) · /migrate (phase 0, once) · /add-url · /score · /plan-week · /cards · /news · /reschedule · /research · /write · /revise · /options · /carousel (/write and /revise remain for Approved ideas outside the weekly plan; /cards is the v3 flow)
 
 ## Engine CLI (v3)
 
@@ -48,7 +48,7 @@ Slash commands: /setup (install + health check) · /migrate (phase 0, once) · /
 
 Schedules: `scheduling/jobs.txt` + `scheduling/install.sh` (see docs/operations.md).
 
-Layout: `commands/` (one module per CLI command), `services/` (vault, query, notion, claude, settings, plan, runlog, retry), `prompts/` (`<name>.v<N>.md` + `.schema.json`, never inline prompt strings), `config/` (`settings.toml` defaults, `vault.toml` vault layout + two-way relations, `notion_ids.toml`), `vault-template/` (starter vault), `schema/` (Notion schema snapshots), `tests/`.
+Layout: `commands/` (one module per CLI command), `services/` (vault, query, notion, claude, settings, plan, runlog, retry), `prompts/` (`<name>.v<N>.md` + `.schema.json`, never inline prompt strings), `config/` (`settings.toml` defaults, `vault.toml` vault layout + two-way relations, `notion_ids.toml`, gitignored; blank `notion_ids.example.toml` ships), `vault-template/` (starter vault, blank brand templates), `schema/` (Notion schema snapshots), `tests/`.
 
 Conventions:
 - Every write goes through a `ChangeSet` keyed by a stable key (canonical URL, idea ID, slot key) so re-runs never duplicate.
@@ -72,5 +72,5 @@ All code in this repo is written with the Ponytail plugin active (`/plugin marke
 - Merge to `main` only with: tests green, a dry-run of the affected commands, a diff summary reviewed by me, and my explicit OK. Then squash-merge (`git merge --squash`), tag `v0.<phase+1>.0`, and update CHANGELOG.md and PROGRESS.md.
 - Never merge: `spike/*` (unless I promote it), a Notion schema change without a clean dry-run and my OK, failing tests, or anything that regresses `/add-url`.
 - Never force-push `main`, rewrite published history, or delete a branch until I say so.
-- Schema changes: commit the `schema/snapshots/` before/after with the migration. Rollback = `git revert <squash sha>` + `schema/ROLLBACK.md`.
+- Schema changes: take `schema/snapshots/` before/after the migration (local only: gitignored, they hold workspace IDs). Rollback = `git revert <squash sha>` + `schema/ROLLBACK.md`.
 - Resume work from PROGRESS.md.

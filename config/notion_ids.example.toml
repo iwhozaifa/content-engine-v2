@@ -1,0 +1,49 @@
+# Notion object IDs (not secret). Found by `python cli.py ping`; databases created
+# by later migrations are added here by `migrate-schema --apply`.
+# database = the database block, data_source = the collection the API queries.
+
+[pages]
+content_engine = ""
+brand_profile = ""
+engine_settings = ""
+voice_guide = ""
+
+[databases.content_creators]
+database = ""
+data_source = ""
+
+[databases.raw_content]
+database = ""
+data_source = ""
+
+[databases.idea_bank]
+database = ""
+data_source = ""
+
+[databases.scripts]
+database = ""
+data_source = ""
+
+[databases.content_plan]
+database = ""
+data_source = ""
+
+[databases.hook_library]
+database = ""
+data_source = ""
+
+[databases.cta_bank]
+database = ""
+data_source = ""
+
+[databases.run_log]
+database = ""
+data_source = ""
+
+[databases.news_candidates]
+database = ""
+data_source = ""
+
+[databases.weekly_plans]
+database = ""
+data_source = ""

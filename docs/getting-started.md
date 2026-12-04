@@ -17,7 +17,7 @@ This folder replaces your v1 `4-claude-code` folder. It adds manual URL discover
 
 ## Install on the Mac (about 20 min, mostly downloads)
 
-1. Copy this folder to the Mac, e.g. `~/content-engine-v2`, and copy your **`Content_DNA.md`** into `docs/brand/`.
+1. Copy this folder to the Mac, e.g. `~/content-engine-v2`. Your brand lives in the vault: run `/onboard` to fill it.
 2. In Terminal: `cd ~/content-engine-v2 && scripts/setup.sh`. This installs ffmpeg, then the latest yt-dlp and Whisper into a local `.venv`, and runs the tests (should end with `OK`). It needs Homebrew ([brew.sh](https://brew.sh)). Everything is free.
 3. Install **Firefox** and log in to **Instagram** there (a secondary account is safer). The fetcher borrows that login for Instagram links, and for TikTok or YouTube only if they ask for one.
 4. Try one link: `.venv/bin/python tools/fetch.py "<a YouTube Short link>"`. You should see JSON with a title and a transcript.

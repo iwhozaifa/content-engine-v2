@@ -135,8 +135,8 @@ If a formula shows an error, the usual cause is a property name that doesn't mat
 
 ## 7. New pages
 
-- [ ] Import `docs/notion-pages/Engine Settings.md` into the Content Engine page
-- [ ] Import `docs/notion-pages/Brand Voice & Style Guide.md`, then reconcile it with your edited `Content_DNA.md` (section 8 of the kit DNA moves here)
+- [ ] Import `vault-template/Engine/Engine Settings.md` into the Content Engine page
+- [ ] Import the Brand Voice & Style Guide from `vault-template/Engine/`, then reconcile it with your Brand Profile (section 8 of the DNA moves here)
 - [ ] Import `docs/notion-pages/Idea page template.md` and set it as the Idea Bank default template
 
 ## 8. Views (manual: the Notion API can't create views)

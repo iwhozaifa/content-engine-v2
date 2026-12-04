@@ -25,3 +25,8 @@ logs/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# personal data: each user keeps their own (brand lives in their Obsidian vault)
+docs/brand/
+config/notion_ids.toml
+schema/snapshots/

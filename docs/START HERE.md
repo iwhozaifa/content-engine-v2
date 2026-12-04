@@ -10,6 +10,7 @@ No terminal needed. You type short commands to Claude; Claude runs the engine fo
 4. In Claude Desktop, open the **Code** tab, choose **Open folder**, and pick the `engine` folder.
 5. Type **`/setup`** and press Enter. Claude installs everything and checks it. If it asks you to do something (a sign-in window, one line to paste), do it, then type `/setup` again.
 6. When Claude asks about **daily automatic runs**, say yes. They run while your computer is on.
+7. Type **`/onboard`**. Claude asks whether you already have an Obsidian vault (then it asks for the folder) or creates a new one, and then interviews you about your brand, audience, topics and voice (about 15 min). Have 3–5 of your own scripts ready to paste. You can stop and run `/onboard` again later; it picks up where you left off.
 
 ## Your week
 

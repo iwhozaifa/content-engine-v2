@@ -16,10 +16,13 @@ Plan: phases P0–P8 (see CLAUDE.md for the workflow). Update this file at the e
 | P8 Scheduling, notifications, hardening | feature/p8-scheduling-hardening | Merged | v0.10.0 |
 | P9 Obsidian vault replaces Notion | feature/p9-obsidian-vault | Merged | v0.11.0 |
 | P10 Claude Desktop (Mac + Windows) | feature/p10-desktop | Merged | v0.12.0 |
+| P11 Blank templates + /onboard | feature/p11-templates-onboard | Merged | v0.13.0 |
 
 ## Waiting on you
 | Item | Needed for | Status |
 |---|---|---|
+| Vault repo has diverged from GitHub (1 local vs 5 remote commits; pull aborts at 'Keep Obsidian Git settings per device'). Resolve in the vault, then commit the new `Timezone` row | Vault sync | open |
+| Re-clone the engine on every other machine (history was rewritten) | Other clones | open |
 | Add `.claude/settings.json` allowlist for the engine CLI (auto mode blocked Claude from writing it) | No permission prompts in Claude Desktop | open |
 | Test `/setup` + `register-tasks.ps1 -Native` on a real Windows PC and a Mac; check whether the claude CLI reuses the Desktop login | P10 done test | open |
 | Create the private vault repo for `C:\Users\HP\Desktop\content-vault` and connect it (docs/operations.md §0), configure Obsidian Git | Vault sync across devices | open |

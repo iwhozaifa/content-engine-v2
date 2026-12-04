@@ -4,6 +4,7 @@ import os
 import re
 import tomllib
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config"
@@ -69,6 +70,15 @@ def too_close(text):
     return out
 
 
+def timezone(text):
+    zone = first_word(text)
+    try:
+        ZoneInfo(zone)
+    except Exception:  # noqa: BLE001 - ZoneInfo raises several types for a bad name
+        raise ValueError(f"unknown timezone {zone!r} (use a name like Europe/London)") from None
+    return zone
+
+
 def on_off(text):
     word = first_word(text).lower()
     if word in ("on", "yes", "true", "enabled"):
@@ -104,6 +114,7 @@ OVERRIDES = {
     "production extras": ("production.extras", on_off),
     "default length (s)": ("script.length_s", number_list(2)),
     "notifications": ("notify.enabled", on_off),
+    "timezone": ("general.timezone", timezone),
 }
 
 
@@ -162,7 +173,7 @@ class Settings:
                 continue
             label, value = row[0].strip(), row[1].strip()
             match = next((k for k in OVERRIDES if label.lower().startswith(k)), None)
-            if not match or not value:
+            if not match or not value or value.startswith("[ ]"):  # [ ] = template not filled yet
                 continue
             key, parse = OVERRIDES[match]
             try:
@@ -197,7 +208,9 @@ def vault_path(settings):
 
 
 def load_ids(path=None):
-    path = path or CONFIG / ("vault.toml" if backend() == "obsidian" else "notion_ids.toml")
+    path = Path(path or CONFIG / ("vault.toml" if backend() == "obsidian" else "notion_ids.toml"))
+    if not path.exists() and path.name == "notion_ids.toml":  # gitignored: each workspace has its own IDs
+        path = path.with_name("notion_ids.example.toml")
     with open(path, "rb") as f:
         return tomllib.load(f)
 
@@ -205,6 +218,8 @@ def load_ids(path=None):
 def save_db_ids(key, database, data_source, path=CONFIG / "notion_ids.toml"):
     """Record a database created by the engine (idempotent: an existing key is left alone)."""
     path = Path(path)
+    if not path.exists():
+        path.write_text(path.with_name("notion_ids.example.toml").read_text(encoding="utf-8"), encoding="utf-8")
     if key in tomllib.loads(path.read_text(encoding="utf-8")).get("databases", {}):
         return False
     with open(path, "a", encoding="utf-8") as f:

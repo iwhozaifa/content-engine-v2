@@ -29,7 +29,7 @@ Running it on a server, schedules and notifications: [docs/operations.md](docs/o
 | `commands/` | One module per CLI command |
 | `services/` | Vault (Obsidian), Notion, Claude, settings, ChangeSet, Run Log, retries |
 | `prompts/` | Versioned prompts (`<name>.v<N>.md` + `.schema.json`) |
-| `config/` | `settings.toml` defaults, `vault.toml`, `notion_ids.toml` |
+| `config/` | `settings.toml` defaults, `vault.toml`, `notion_ids.example.toml` (copy to `notion_ids.toml`, gitignored, for the Notion backend) |
 | `vault-template/` | Starter Obsidian vault (folders, Engine Settings, Brand pages, Home) |
 | `schema/` | Notion schema target, snapshots, rollback notes |
 | `tools/` | Standalone helpers: `fetch.py` (link fetcher), `engine.py` (dedupe key, similarity) |

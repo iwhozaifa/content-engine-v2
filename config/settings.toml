@@ -3,8 +3,8 @@
 # logs which value it used and where it came from: `python cli.py settings-check`.
 
 [general]
-timezone = "Asia/Karachi"
-dna_file = "docs/brand/Content_DNA.md"
+timezone = "UTC"                # per user: Engine Settings "Timezone" row overrides it
+dna_file = "vault-template/Engine/Brand Profile.md"   # fallback when the vault Brand Profile is unreadable
 
 [claude]
 bin = ""                    # empty = $CLAUDE_BIN, then PATH, then the VS Code extension's bundled binary

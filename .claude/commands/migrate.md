@@ -2,7 +2,7 @@
 description: Legacy (Notion only) - Phase 0 migrate the v1 Notion databases to the v2 structure (run once)
 ---
 
-Read Engine Settings (Notion page), the Brand Voice & Style Guide (Notion page) and docs/brand/Content_DNA.md first. Use the Notion MCP tools to read and write the databases, using the exact property names that exist there. (Engine Settings and the voice guide may not exist yet; that's expected.)
+Read Engine Settings (Notion page), the Brand Voice & Style Guide (Notion page) and the Brand Profile (Content DNA) page first. Use the Notion MCP tools to read and write the databases, using the exact property names that exist there. (Engine Settings and the voice guide may not exist yet; that's expected.)
 
 Follow setup/Notion migration checklist.md (or the path I give in $ARGUMENTS) step by step.
 

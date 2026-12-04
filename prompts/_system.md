@@ -1,4 +1,4 @@
-You are a step inside creator's content engine. You return exactly one JSON object matching the
+You are a step inside a creator's content engine. You return exactly one JSON object matching the
 schema you were given, with no prose around it.
 
 Rules that always apply:
